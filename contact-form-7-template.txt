@@ -1,0 +1,522 @@
+=================================================================
+CONTACT FORM 7 - ГОТОВЫЙ ШАБЛОН ФОРМЫ
+=================================================================
+
+ИНСТРУКЦИЯ:
+1. Установите плагин Contact Form 7 в WordPress
+2. Создайте новую форму: Contact → Add New
+3. Скопируйте КОД ФОРМЫ ниже в поле "Form"
+4. Скопируйте КОД EMAIL в поле "Mail"
+5. Сохраните и вставьте shortcode на страницу
+
+=================================================================
+КОД ФОРМЫ (вставьте в Contact Form 7):
+=================================================================
+
+<div class="hc-form-container">
+
+<!-- Контактная информация -->
+<h3>Contact Information / Контактная информация</h3>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>Company Name * / Компания *</label>
+        [text* company class:form-control placeholder "Company name"]
+    </div>
+    <div class="cf7-col">
+        <label>Contact Person * / Контактное лицо *</label>
+        [text* contact-person class:form-control placeholder "Full name"]
+    </div>
+</div>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>Email *</label>
+        [email* email class:form-control placeholder "email@example.com"]
+    </div>
+    <div class="cf7-col">
+        <label>Phone * / Телефон *</label>
+        [tel* phone class:form-control placeholder "+372 5555 5555"]
+    </div>
+</div>
+
+<!-- 1. Общая информация -->
+<h3>1. General Information / Общая информация</h3>
+
+<label>1.1. Cylinder Application * / Назначение *</label>
+[textarea* purpose class:form-control placeholder "Application description"]
+
+<label>1.2. Cylinder Type * / Тип гидроцилиндра *</label>
+[checkbox cylinder-type use_label_element "Single Acting" "Double Acting" "Telescopic" "Other"]
+[text cylinder-type-other class:form-control placeholder "Specify if Other"]
+
+<label>1.3. Working Fluid * / Рабочая среда *</label>
+[checkbox working-medium use_label_element "Hydraulic Oil" "Water-Glycol" "Other"]
+[text working-medium-other class:form-control placeholder "Specify if Other"]
+
+<!-- 2. Технические параметры -->
+<h3>2. Technical Parameters / Технические параметры</h3>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>2.1. Working Pressure (bar) * / Рабочее давление *</label>
+        [number* working-pressure class:form-control min:1 max:1000 step:0.1]
+    </div>
+    <div class="cf7-col">
+        <label>2.2. Maximum Pressure (bar) * / Максимальное давление *</label>
+        [number* max-pressure class:form-control min:1 max:1000 step:0.1]
+    </div>
+</div>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>2.3. Stroke Length (mm) * / Ход поршня *</label>
+        [number* stroke class:form-control min:1 max:10000]
+    </div>
+    <div class="cf7-col">
+        <label>2.4. Bore Diameter (mm) * / Диаметр поршня *</label>
+        [number* bore class:form-control min:1 max:1000]
+    </div>
+</div>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>2.5. Rod Diameter (mm) * / Диаметр штока *</label>
+        [number* rod class:form-control min:1 max:500]
+    </div>
+    <div class="cf7-col">
+        <label>2.6. Closed Length (mm) / Сложенная длина</label>
+        [number closed-length class:form-control min:1 max:10000]
+    </div>
+</div>
+
+<label>2.7. Seal Type / Тип уплотнений</label>
+[checkbox seal-type use_label_element "Standard" "High Temperature" "Aggressive Media" "Other"]
+
+<label>2.8. Operating Temperature Range / Рабочая температура</label>
+<div class="cf7-row">
+    <div class="cf7-col">
+        [number temp-from class:form-control placeholder "From °C"]
+    </div>
+    <div class="cf7-col">
+        [number temp-to class:form-control placeholder "To °C"]
+    </div>
+</div>
+
+<label>2.9. Cylinder Operating Position / Рабочее положение</label>
+[checkbox position use_label_element "Horizontal" "Vertical (rod up)" "Vertical (rod down)" "Other"]
+
+<!-- 3. Конструкция и присоединения -->
+<h3>3. Construction and Connections / Конструкция</h3>
+
+<label>3.1. Body Mounting Type / Тип крепления корпуса</label>
+[checkbox body-mount use_label_element "Front Flange" "Rear Flange" "Lugs" "Pivot Mount" "Custom"]
+
+<label>3.2. Rod Mounting Type / Тип крепления штока</label>
+[checkbox rod-mount use_label_element "Threaded" "Eye with Bushing" "Fork" "Sphere/Ball Joint" "Other"]
+
+<label>3.3. Port Type / Тип портов</label>
+[checkbox port-type use_label_element "BSP" "Metric" "ORFS" "SAE" "Other"]
+
+<label>3.4. Port Position / Положение портов</label>
+[radio port-position use_label_element "Standard" "Custom/Per Drawing"]
+
+<!-- 4. Рабочие условия -->
+<h3>4. Operating Conditions / Рабочие условия</h3>
+
+<label>4.1. Duty Cycle / Цикл работы</label>
+[textarea work-cycle class:form-control placeholder "Describe load, frequency, speed"]
+
+<label>4.2. Maximum Load/Force / Максимальная нагрузка</label>
+<div class="cf7-row">
+    <div class="cf7-col">
+        [number force-push class:form-control placeholder "Push Force (kN)" step:0.1]
+    </div>
+    <div class="cf7-col">
+        [number force-pull class:form-control placeholder "Pull Force (kN)" step:0.1]
+    </div>
+</div>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>4.3. Rod Speed (mm/s) / Скорость штока</label>
+        [number rod-speed class:form-control step:0.1]
+    </div>
+    <div class="cf7-col">
+        <label>4.4. Cycle Frequency / Частота циклов</label>
+        [text cycle-frequency class:form-control placeholder "per minute/hour"]
+    </div>
+</div>
+
+<!-- 5. Материалы и покрытие -->
+<h3>5. Materials and Coating / Материалы</h3>
+
+<label>5.1. Cylinder Material / Материал цилиндра</label>
+[checkbox cylinder-material use_label_element "Steel" "Stainless Steel" "Aluminum" "Other"]
+
+<label>5.2. Rod Material / Материал штока</label>
+[checkbox rod-material use_label_element "Chrome-Plated Steel" "Induction Hardened" "Stainless Steel" "Other"]
+
+<label>5.3. Protective Coating / Защитное покрытие</label>
+[checkbox coating use_label_element "No Coating" "Paint" "Zinc Plating" "Nickel Plating" "Other"]
+[text coating-ral class:form-control placeholder "RAL color (if paint)"]
+
+<!-- 6. Дополнительные требования -->
+<h3>6. Additional Requirements / Дополнительно</h3>
+
+<label>6.1. Position Sensors/Limit Switches / Датчики положения</label>
+[radio sensors use_label_element "No" "Yes"]
+[text sensors-type class:form-control placeholder "Specify type if Yes"]
+
+<label>6.2. Built-in Valves / Встроенные клапаны</label>
+[checkbox valves use_label_element "No" "Relief Valve" "Check Valve" "Throttle Valve" "Other"]
+
+<label>6.3. Special Requirements / Особые требования</label>
+[textarea special-requirements class:form-control placeholder "CE, ATEX, marine environment, etc."]
+
+<label>6.4. 3D Model/Drawing Required / Требуется 3D-модель</label>
+[radio model-required use_label_element "Yes" "No"]
+
+<!-- 7. Логистика -->
+<h3>7. Logistics and Packaging / Логистика</h3>
+
+<div class="cf7-row">
+    <div class="cf7-col">
+        <label>7.1. Quantity (pcs) * / Количество *</label>
+        [number* quantity class:form-control min:1 max:10000]
+    </div>
+    <div class="cf7-col">
+        <label>7.2. Required Delivery Time / Срок поставки</label>
+        [text delivery-time class:form-control placeholder "e.g., 4-6 weeks"]
+    </div>
+</div>
+
+<label>7.3. Delivery Terms (Incoterms) / Условия поставки</label>
+[text incoterms class:form-control placeholder "EXW, FCA, DAP, etc."]
+
+<label>7.4. Packaging Method / Способ упаковки</label>
+[checkbox packaging use_label_element "Standard" "Individual/Export" "Per Customer Requirements"]
+
+<!-- 8. Дополнительная информация -->
+<h3>8. Additional Information / Дополнительно</h3>
+
+<label>Any drawings, schematics, photos or reference examples</label>
+[textarea additional-info class:form-control placeholder "Comments, links to files, or attach drawings below"]
+
+<label>Attachments / Вложения (optional)</label>
+[file file-attachment limit:5242880 filetypes:pdf|doc|docx|jpg|jpeg|png|dwg]
+
+<!-- Submit Button -->
+<div class="submit-wrapper">
+    [submit class:submit-btn "Submit Request / Отправить заявку"]
+</div>
+
+</div>
+
+=================================================================
+ШАБЛОН EMAIL (вставьте в Contact → Mail):
+=================================================================
+
+Subject / Тема:
+New Hydraulic Cylinder Request - [company]
+
+Message Body / Тело письма:
+========================================
+NEW HYDRAULIC CYLINDER REQUEST
+========================================
+
+CONTACT INFORMATION:
+--------------------
+Company: [company]
+Contact Person: [contact-person]
+Email: [email]
+Phone: [phone]
+
+1. GENERAL INFORMATION:
+-----------------------
+Application: [purpose]
+Cylinder Type: [cylinder-type] [cylinder-type-other]
+Working Fluid: [working-medium] [working-medium-other]
+
+2. TECHNICAL PARAMETERS:
+------------------------
+Working Pressure: [working-pressure] bar
+Maximum Pressure: [max-pressure] bar
+Stroke Length: [stroke] mm
+Bore Diameter: [bore] mm
+Rod Diameter: [rod] mm
+Closed Length: [closed-length] mm
+Seal Type: [seal-type]
+Temperature Range: [temp-from]°C to [temp-to]°C
+Operating Position: [position]
+
+3. CONSTRUCTION:
+----------------
+Body Mounting: [body-mount]
+Rod Mounting: [rod-mount]
+Port Type: [port-type]
+Port Position: [port-position]
+
+4. OPERATING CONDITIONS:
+------------------------
+Duty Cycle: [work-cycle]
+Push Force: [force-push] kN
+Pull Force: [force-pull] kN
+Rod Speed: [rod-speed] mm/s
+Cycle Frequency: [cycle-frequency]
+
+5. MATERIALS:
+-------------
+Cylinder Material: [cylinder-material]
+Rod Material: [rod-material]
+Coating: [coating]
+RAL Color: [coating-ral]
+
+6. ADDITIONAL REQUIREMENTS:
+---------------------------
+Position Sensors: [sensors] [sensors-type]
+Built-in Valves: [valves]
+Special Requirements: [special-requirements]
+3D Model Required: [model-required]
+
+7. LOGISTICS:
+-------------
+Quantity: [quantity] pcs
+Delivery Time: [delivery-time]
+Incoterms: [incoterms]
+Packaging: [packaging]
+
+8. ADDITIONAL INFO:
+-------------------
+[additional-info]
+
+Attachment: [file-attachment]
+
+========================================
+This message was sent from: [_url]
+Submitted on: [_date] at [_time]
+IP Address: [_remote_ip]
+========================================
+
+=================================================================
+НАСТРОЙКА ПОЛУЧАТЕЛЕЙ EMAIL:
+=================================================================
+
+В разделе "Mail" установите:
+
+To: sales@hydroforce.ee
+From: [email]
+Reply-To: [email]
+
+Дополнительно (Mail 2) - копия клиенту:
+----------------------------------------
+Активируйте "Mail (2)" и настройте:
+
+To: [email]
+From: noreply@hydroforce.ee
+Subject: Thank you for your request - Hydroforce
+
+Message:
+Dear [contact-person],
+
+Thank you for submitting your hydraulic cylinder specification request.
+
+We have received your inquiry and our technical team will review your requirements. You will receive a detailed quotation within 24-48 hours.
+
+Request Summary:
+- Company: [company]
+- Application: [purpose]
+- Quantity: [quantity] pcs
+- Delivery: [delivery-time]
+
+If you have any urgent questions, please contact us:
+Email: sales@hydroforce.ee
+Phone: +372 XXXX XXXX
+
+Best regards,
+Hydroforce Team
+
+=================================================================
+CSS СТИЛИ (добавьте в Appearance → Customize → Additional CSS):
+=================================================================
+
+.hc-form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.hc-form-container h3 {
+    color: #01577d;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 30px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #bc3636;
+}
+
+.cf7-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .cf7-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hc-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4b4b4b;
+    font-size: 14px;
+}
+
+.hc-form-container input[type="text"],
+.hc-form-container input[type="email"],
+.hc-form-container input[type="tel"],
+.hc-form-container input[type="number"],
+.hc-form-container textarea,
+.hc-form-container select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    margin-bottom: 15px;
+}
+
+.hc-form-container input:focus,
+.hc-form-container textarea:focus {
+    outline: none;
+    border-color: #01577d;
+    box-shadow: 0 0 0 3px rgba(1, 87, 125, 0.1);
+}
+
+.hc-form-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.hc-form-container .wpcf7-checkbox,
+.hc-form-container .wpcf7-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.hc-form-container .wpcf7-list-item {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.hc-form-container .wpcf7-list-item:hover {
+    background: #f5f5f5;
+}
+
+.hc-form-container input[type="checkbox"],
+.hc-form-container input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    accent-color: #01577d;
+}
+
+.submit-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.hc-form-container .submit-btn {
+    background: linear-gradient(135deg, #01577d 0%, #0a6a94 100%);
+    color: white !important;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hc-form-container .submit-btn:hover {
+    background: linear-gradient(135deg, #bc3636 0%, #962a2a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(188, 54, 54, 0.3);
+}
+
+/* Success/Error Messages */
+.wpcf7-response-output {
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.wpcf7-mail-sent-ok {
+    background: linear-gradient(135deg, #01577d 0%, #0a6a94 100%);
+    color: white;
+}
+
+.wpcf7-validation-errors,
+.wpcf7-mail-sent-ng {
+    background: linear-gradient(135deg, #bc3636 0%, #962a2a 100%);
+    color: white;
+}
+
+/* Loading Spinner */
+.wpcf7 form.submitting::after {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(1, 87, 125, 0.3);
+    border-top-color: #01577d;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 9999;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+=================================================================
+ГОТОВО!
+=================================================================
+
+После настройки:
+1. Скопируйте shortcode формы (например: [contact-form-7 id="123"])
+2. Вставьте на нужную страницу
+3. Проверьте работу формы
+
+Преимущества CF7:
+✓ Простая установка
+✓ Защита от спама (встроенная)
+✓ Много расширений (Flamingo для сохранения в БД)
+✓ Поддержка файловых вложений
+
+Дополнительные плагины:
+- Flamingo (сохранение заявок в БД)
+- Contact Form 7 Database Addon
+- Conditional Fields for CF7
